@@ -1,5 +1,5 @@
 const views = new Map([
-  ['cover', './intro/cover.html'],
+  ['cover', './intro/cover.html?v=entry-fast-20261206'],
   ['map', './forest-meadow/'],
   ['journey', './journey.html'],
   ['rock-closeup', './rock-art/closeup/'],

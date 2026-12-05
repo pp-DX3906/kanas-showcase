@@ -6,9 +6,12 @@
   <meta name="theme-color" content="#83e0ff">
   <title>寻岩手记 · Tracing the Rocks</title>
   <style>
-    html, body, main { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #83e0ff; }
+    html, body, main { width: 100%; height: 100%; margin: 0; overflow: hidden; }
     .poster, canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
     .poster { object-fit: cover; }
+    main canvas { opacity: 0; transition: opacity .24s ease-out; }
+    main canvas[data-visible="true"] { opacity: 1; }
+    @media (prefers-reduced-motion: reduce) { main canvas { transition: none; } }
     .cover-title {
       position: absolute;
       right: 2.75%;
@@ -47,13 +50,19 @@
 </head>
 <body>
   <main aria-label="草甸实时风景">
-    <img class="poster" src="./poster.jpg" alt="" fetchpriority="high">
+    <picture>
+      <source srcset="./poster.webp" type="image/webp">
+      <img class="poster" src="./poster.jpg" width="2560" height="1440" alt="" fetchpriority="high">
+    </picture>
   </main>
   <header class="cover-title">
     <h1><img src="./cover-title.svg" width="973" height="168" alt="寻岩手记"></h1>
     <img src="./cover-subtitle.svg" width="1269" height="72" alt="Tracing the Rocks" lang="en">
   </header>
   <div class="enter-label" aria-hidden="true"><img src="./cover-enter.svg" width="308" height="70" alt=""></div>
-  <script type="module" src="./app.js"></script>
+  <script type="module">
+    await document.querySelector('.poster').decode().catch(()=>{});
+    requestAnimationFrame(()=>requestAnimationFrame(()=>import('./app.js?v=entry-fast-20261206')));
+  </script>
 </body>
 </html>

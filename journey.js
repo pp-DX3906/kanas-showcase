@@ -1,14 +1,14 @@
-import {scenes,homeUrl,transitionAssets} from './scene-catalog.js?v=forest-model-20261205';
+import {scenes,homeUrl,transitionAssets} from './scene-catalog.js?v=entry-fast-20261206';
 import {beginTreeWipe} from './scene-transition.js?v=observation-exit-20261205';
 
 const container=document.querySelector('#scenes'),poster=document.querySelector('#entry-poster'),loading=document.querySelector('#journey-loading');document.querySelector('#home').href=homeUrl;
 const params=new URLSearchParams(location.search),initial=Object.hasOwn(scenes,params.get('scene'))?params.get('scene'):'lake';
-let current=null,pending=null,transitioning=false,leadWipe=null;
+let current=null,pending=null,transitioning=false,leadWipe=null,transitionAssetsWarmed=false;
 const deferred=()=>{let resolve;const promise=new Promise(r=>{resolve=r;});return {promise,resolve};};
 function tell(frame,type){frame.element.contentWindow.postMessage({journey:true,type},location.origin);}
 function makeFrame(id,spot){
  const element=document.createElement('iframe');element.className='scene-frame pending';element.title=scenes[id].title+'场景';element.inert=true;
- const url=new URL(scenes[id].url);url.searchParams.set('embedded','1');url.searchParams.set('v','forest-model-20261205');if(spot)url.searchParams.set('spot',spot);
+ const url=new URL(scenes[id].url);url.searchParams.set('embedded','1');url.searchParams.set('v','entry-fast-20261206');if(spot)url.searchParams.set('spot',spot);
  const frame={id,element,mounted:deferred(),ready:deferred(),live:deferred(),disposed:deferred(),failed:deferred()};element._frame=frame;element.src=url;container.append(element);return frame;
 }
 function updateAddress(frame){const url=new URL('./journey.html',import.meta.url);url.searchParams.set('scene',frame.id);const spot=params.get('spot');if(frame===current&&spot&&frame.id===initial)url.searchParams.set('spot',spot);history.replaceState({scene:frame.id},'',url);document.title=scenes[frame.id].title+' · 喀纳斯漫游';document.body.dataset.scene=frame.id;}
@@ -28,7 +28,11 @@ async function activate(frame){
  frame.element.inert=false;poster.hidden=true;loading.hidden=true;updateAddress(frame);
 }
 async function release(frame){tell(frame,'dispose');let timeout;await Promise.race([frame.disposed.promise,new Promise(resolve=>{timeout=setTimeout(resolve,250);})]);clearTimeout(timeout);frame.element.remove();}
-function prefetch(id){if(!id||transitioning||pending||id!==scenes[current?.id]?.next)return;const frame=pending=makeFrame(id);if(!scenes[id].entryAssets)prepare(frame).catch(error=>{if(pending!==frame)return;pending=null;release(frame);console.error(error);});const image=new Image();image.src=scenes[id].poster;image.decode().catch(()=>{});}
+function prefetch(id){if(!id||transitioning||pending||id!==scenes[current?.id]?.next)return;const frame=pending=makeFrame(id);if(!scenes[id].entryAssets)prepare(frame).catch(error=>{if(pending!==frame)return;pending=null;release(frame);console.error(error);});
+ const images=[scenes[id].poster];
+ if(!transitionAssetsWarmed){transitionAssetsWarmed=true;images.push(...Object.values(transitionAssets));}
+ for(const src of images){const image=new Image();image.src=src;image.decode().catch(()=>{});}
+}
 function beginLead(id){
  if(!leadWipe)leadWipe=beginTreeWipe(scenes[id].poster,scenes[current.id].exitDirection);
  return leadWipe;
@@ -62,8 +66,7 @@ addEventListener('message',event=>{
  case 'transition-reset':if(frame===current&&!transitioning)cancelLead();break;
  case 'next':if(frame===current)transition(event.data.next);break;case 'error':frame.failed.resolve(Error(event.data.message||frame.id+' 载入失败'));break;}
 });
-for(const src of Object.values(transitionAssets)){const image=new Image();image.src=src;image.decode().catch(()=>{});}
-current=makeFrame(initial,params.get('spot'));current.element._frame=current;
 poster.src=scenes[initial].poster;poster.decode().catch(()=>{});
+current=makeFrame(initial,params.get('spot'));current.element._frame=current;
 prepare(current).then(()=>activate(current)).catch(error=>{console.error(error);loading.textContent='场景暂时未能打开，请刷新重试';loading.hidden=false;});
 addEventListener('pagehide',()=>{for(const frame of [current,pending])if(frame)tell(frame,'dispose');},{once:true});

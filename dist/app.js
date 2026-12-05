@@ -1,5 +1,5 @@
 import {sceneSession,disposeScene} from '../scene-session.js?v=full-route-20261205';
-import {streamBytes,yieldFrame} from '../scene-stream.js?v=full-route-20261205';
+import {streamBytes,yieldFrame} from '../scene-stream.js?v=entry-fast-20261206';
 import {createRenderBudget,rendererOptions} from '../render-budget.js';
 const session=sceneSession(),renderBudget=createRenderBudget();
 import * as THREE from './vendor/three.module.js';
@@ -139,14 +139,29 @@ addEventListener('keydown',e=>{if(e.code==='Escape'){exitWalk=false;moving=false
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();ready=false;loading.classList.remove('done');loadLabel.textContent='画面暂时中断，刷新页面即可恢复'});
 try{
 const manifest=await session.manifest(),data=await session.json(new URL(manifest.metadataUrl,new URL('./assets/streaming/manifest.json',import.meta.url)));limitMap(data);forestEntrance=shortenTour(data.route,FOREST_ENTRANCE_NORTH).at(-1);forestApproach=shortenTour(data.route,FOREST_ENTRANCE_NORTH-8).at(-1);canvas.dataset.forestEntrance=forestEntrance.join(',');const buffer=new ArrayBuffer(manifest.bufferBytes);loadLabel.textContent='正在铺开森林与湖水';
-const textures=new Map();for(const m of data.materials)if(m.texture&&!textures.has(m.texture)){const tex=await new THREE.TextureLoader().loadAsync('./assets/'+m.texture);tex.colorSpace=THREE.SRGBColorSpace;tex.flipY=true;tex.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());textures.set(m.texture,tex)}
+const textureNames=[...new Set(data.materials.map(material=>material.texture).filter(Boolean))];
+const loader=new THREE.TextureLoader();
+const anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy());
+const textures=new Map(await Promise.all(textureNames.map(async name=>{
+ const texture=await loader.loadAsync('./assets/'+name);
+ texture.colorSpace=THREE.SRGBColorSpace;texture.flipY=true;texture.anisotropy=anisotropy;
+ return [name,texture];
+})));
 const shadowMap=paintShadows(data);for(const m of data.materials)materials.push(makeMaterial(m,textures.get(m.texture),shadowMap));const geometries=new Array(data.geometries.length);
 async function fillChunk(chunk){const bytes=await streamBytes(chunk);if(!await session.checkpoint())return;for(const segment of chunk.segments)new Uint8Array(buffer,segment.offset,segment.length).set(new Uint8Array(bytes,segment.chunkOffset,segment.length));for(const id of chunk.geometryIds)geometries[id]=geometry(data.geometries[id],buffer);await yieldFrame();}
 const originalDeadwood=new THREE.Group();originalDeadwood.name="湖岸原始枯木";root.add(originalDeadwood);
-function addObjects(indices){const batches=new Map();for(const objectIndex of indices){const o=data.objects[objectIndex];if((objectIndex>=3264&&objectIndex<=3271)||objectIndex===3305||objectIndex===3850){const mesh=new THREE.Mesh(geometries[o.g],o.m.map(id=>materials[id]));mesh.name=o.name;mesh.matrixAutoUpdate=false;mesh.matrix.fromArray(o.matrix);originalDeadwood.add(mesh);continue;}if(o.matrix[13]>NORTH_LIMIT-2&&o.m.some(id=>data.materials[id]?.kind===2))continue;const tile=Math.floor(o.matrix[12]/32)+','+Math.floor(o.matrix[13]/32);const key=o.g+'|'+o.m.join(',')+'|'+tile;if(!batches.has(key))batches.set(key,{g:o.g,m:o.m,items:[]});batches.get(key).items.push(o)}
-for(const batch of batches.values()){const geo=geometries[batch.g];const maxSlot=Math.max(...geo.groups.map(g=>g.materialIndex));const mats=Array.from({length:maxSlot+1},(_,i)=>materials[batch.m[i]??batch.m[0]??0]);const mesh=new THREE.InstancedMesh(geo,mats,batch.items.length);mesh.name=batch.items[0].name;for(let i=0;i<batch.items.length;i++)mesh.setMatrixAt(i,new THREE.Matrix4().fromArray(batch.items[i].matrix));mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingBox();mesh.computeBoundingSphere();root.add(mesh);if(/沿岸栈道|南侧T形小码头|红框处短栈桥|北侧细木码头/.test(mesh.name))walkwayMeshes.push(mesh)}
+async function addObjects(indices,deferred=false){const batches=new Map();for(const objectIndex of indices){const o=data.objects[objectIndex];if((objectIndex>=3264&&objectIndex<=3271)||objectIndex===3305||objectIndex===3850){const mesh=new THREE.Mesh(geometries[o.g],o.m.map(id=>materials[id]));mesh.name=o.name;mesh.matrixAutoUpdate=false;mesh.matrix.fromArray(o.matrix);originalDeadwood.add(mesh);continue;}if(o.matrix[13]>NORTH_LIMIT-2&&o.m.some(id=>data.materials[id]?.kind===2))continue;const tile=Math.floor(o.matrix[12]/32)+','+Math.floor(o.matrix[13]/32);const key=o.g+'|'+o.m.join(',')+'|'+tile;if(!batches.has(key))batches.set(key,{g:o.g,m:o.m,items:[]});batches.get(key).items.push(o)}
+const matrix=new THREE.Matrix4();let batchStarted=performance.now();
+for(const batch of batches.values()){const geo=geometries[batch.g];const maxSlot=Math.max(...geo.groups.map(g=>g.materialIndex));const mats=Array.from({length:maxSlot+1},(_,i)=>materials[batch.m[i]??batch.m[0]??0]);const mesh=new THREE.InstancedMesh(geo,mats,batch.items.length);mesh.name=batch.items[0].name;for(let i=0;i<batch.items.length;i++)mesh.setMatrixAt(i,matrix.fromArray(batch.items[i].matrix));mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingBox();mesh.computeBoundingSphere();root.add(mesh);if(/沿岸栈道|南侧T形小码头|红框处短栈桥|北侧细木码头/.test(mesh.name))walkwayMeshes.push(mesh);
+ if(deferred&&performance.now()-batchStarted>8){
+  await yieldFrame();
+  if(!await session.checkpoint())return;
+  batchStarted=performance.now();
+ }
 }
-for(const chunk of manifest.entry)await fillChunk(chunk);addObjects(manifest.entryObjectIndices);
+}
+for(const chunk of manifest.entry)await fillChunk(chunk);
+await addObjects(manifest.entryObjectIndices);
 // An opaque lake bed retains the existing water color; localized translucent
 // water above it reveals the fish and naturally masks the loons during dives.
 const lakeIndex=data.materials.findIndex(m=>m.name.includes('湖水'));
@@ -156,7 +171,7 @@ if(lakeObject){const bedMaterial=materials[lakeIndex].clone();materials.push(bed
 network=buildNetwork(data.route);current=[...data.route[data.initial_route_index]];const spot=wildlifeSites.find(s=>s.id===new URLSearchParams(location.search).get('spot'));if(spot)current=spot.pier!==null&&data.piers[spot.pier]?[...data.piers[spot.pier].position]:[...nearestOnNetwork(network,[...spot.center,2.0475]).point];const extraSpot=new URLSearchParams(location.search).get('spot');if(extraSpot==='cabin')current=[...nearestOnNetwork(network,[23.45,24,3.9]).point];if(extraSpot==='deadwood')current=[...nearestOnNetwork(network,[6.5,-10,1.5]).point];if(extraSpot==='end'||extraSpot==='forest-approach')current=[...forestApproach];
 canvas.dataset.routeLength=cumulative(data.route).at(-1).toFixed(2);canvas.dataset.pierCount=String(data.piers.length);canvas.dataset.northLimit=String(NORTH_LIMIT);canvas.dataset.modelSource=data.source;canvas.dataset.ready='true';canvas.dataset.navigation='click-to-walk';canvas.dataset.palette='vivid-meadow';canvas.dataset.dragToPan='outside-walkway';canvas.dataset.panning='false';canvas.style.cursor='grab';ready=true;
 loadLabel.textContent='准备好了';loading.classList.add('done');hint.classList.remove('visible');
-session.defer(async()=>{addObjects(manifest.deferredSharedObjectIndices);for(const chunk of manifest.deferred){await fillChunk(chunk);if(session.disposed)return;addObjects(chunk.objectIndices);}if(session.disposed)return;wildlife=await addWildlife(scene,canvas);encounters=await createEncounters({scene,camera,canvas,wildlife,data,geometries,network,originalDeadwood,onVisit(point){exitWalk=false;moving=false;velocity=0;destination.visible=false;current=[...nearestOnNetwork(network,point).point];panOffset.set(0,0,0);hint.classList.remove('visible')},onResume(){destination.visible=false}});canvas.dataset.detailsReady='true';}).catch(error=>{if(!session.disposed)console.error(error);});
+session.defer(async()=>{await addObjects(manifest.deferredSharedObjectIndices,true);for(const chunk of manifest.deferred){await fillChunk(chunk);if(session.disposed)return;await addObjects(chunk.objectIndices,true);}if(session.disposed)return;wildlife=await addWildlife(scene,canvas);encounters=await createEncounters({scene,camera,canvas,wildlife,data,geometries,network,originalDeadwood,onVisit(point){exitWalk=false;moving=false;velocity=0;destination.visible=false;current=[...nearestOnNetwork(network,point).point];panOffset.set(0,0,0);hint.classList.remove('visible')},onResume(){destination.visible=false}});canvas.dataset.detailsReady='true';}).catch(error=>{if(!session.disposed)console.error(error);});
 
 }catch(error){console.error(error);loadLabel.className='fatal';loadLabel.textContent='场景暂时无法打开，请刷新页面重试。';canvas.dataset.error=String(error);session.error(error);}
 

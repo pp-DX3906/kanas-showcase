@@ -1,4 +1,4 @@
-import {decodeGrass} from './grass-data.mjs';
+import {decodeGrass} from './grass-data.mjs?v=entry-fast-20261206';
 import {GLTFLoader} from './vendor/GLTFLoader.js';
 
 async function download(url) {
@@ -21,9 +21,9 @@ export async function loadBytes(url) {
 export async function loadModel(url) {
  return new GLTFLoader().parseAsync(await loadBytes(url),new URL('.',url).href);
 }
-export async function loadGrass(url) {
+export async function loadGrass(url,packed=url+'.packed.gz') {
  if(typeof DecompressionStream==='undefined') return download(url);
- const response=await fetch(url+'.packed.gz');
+ const response=await fetch(packed);
  if(!response.ok) return download(url);
  return decodeGrass(await unpack(await response.arrayBuffer()));
 }

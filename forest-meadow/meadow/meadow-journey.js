@@ -1,12 +1,21 @@
 import * as THREE from 'three';
 import {routeMetrics,routePoint,projectRoute,explorePath} from './meadow-route.mjs';
-export async function createJourney(scene,{root,setFrame,surface,shadowMaterial,canvas,status,marker,onApproach,onExit}){
- const data=await fetch('./assets/meadow-route.json').then(r=>r.json()),points=data.points,s=routeMetrics(points),boardEnd=s[data.boardEnd],end=s.at(-1),spacing=3.4,exit=points.at(-1);
- const tex=await new THREE.TextureLoader().loadAsync('./assets/rock-goat.png');tex.colorSpace=THREE.SRGBColorSpace;tex.repeat.set(.1,1);tex.minFilter=tex.magFilter=THREE.LinearFilter;
+export function loadJourneyAssets(){
+ return Promise.all([
+  fetch('./assets/meadow-route.json').then(response=>{
+   if(!response.ok)throw Error('草甸步道载入失败');
+   return response.json();
+  }),
+  new THREE.TextureLoader().loadAsync('./assets/rock-goat.png'),
+ ]);
+}
+export function createJourney(scene,{root,assets:[data,tex],setFrame,surface,shadowMaterial,canvas,status,marker,onApproach,onExit}){
+ const points=data.points,s=routeMetrics(points),boardEnd=s[data.boardEnd],end=s.at(-1),spacing=3.4,exit=points.at(-1);
+ tex.colorSpace=THREE.SRGBColorSpace;tex.repeat.set(.1,1);tex.minFilter=tex.magFilter=THREE.LinearFilter;
  const goat=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,color:new THREE.Color().setScalar(.55),transparent:true,alphaTest:.15,depthWrite:false,toneMapped:false}));goat.center.set(.5,0);goat.scale.set(2.5,2.34375,1);scene.add(goat);
  const shadow=new THREE.Mesh(new THREE.PlaneGeometry(2.3,1.1),shadowMaterial.clone());shadow.rotation.x=-Math.PI/2;scene.add(shadow);
  const startAt=new URLSearchParams(location.search).get('spot')==='exit-approach'?end-11:0;
- let trail=[routePoint(points,s,startAt)],travel,distance=spacing,goal=spacing,progress=startAt+spacing,clock=0,hint=null,hintAt=-1;const right=new THREE.Vector3();
+ let trail=[routePoint(points,s,startAt)],travel,distance=spacing,goal=spacing,progress=startAt+spacing,clock=0,hint=null,hintAt=-1,placedAt=-1;const right=new THREE.Vector3();
  for(let d=.2;d<spacing;d+=.2)trail.push(routePoint(points,s,startAt+d));trail.push(routePoint(points,s,startAt+spacing));travel=routeMetrics(trail);
  const moving=()=>Math.abs(goal-distance)>.001;
  const phase=()=>progress<boardEnd-1?'boardwalk':progress<end-12?'explore':Math.hypot(position()[0]-exit[0],position()[2]-exit[2])>.08?'finish':'ended';
@@ -23,8 +32,14 @@ export async function createJourney(scene,{root,setFrame,surface,shadowMaterial,
   }else{if(pr.distance>2.5){status.textContent='先沿粉色栈道走，到草地后再探索';return;}const to=Math.min(end,pr.s,progress+16),path=[];for(let d=progress+.25;d<to;d+=.25)path.push(routePoint(points,s,d));path.push(routePoint(points,s,to));append(path);}
  }
  function updateHint(){hint=null;if(phase()==='ended')return;for(const ahead of [10,7,4,2]){const q=routePoint(points,s,Math.min(end,progress+ahead));if(phase()==='boardwalk'||explorePath(data,position(),q,0,false)?.length){hint=q;break;}}}
- function tick(dt,rotation){const old=root.position.clone(),before=goat.position.clone(),walking=moving();distance+=Math.sign(goal-distance)*Math.min(Math.abs(goal-distance),3*dt);const lead=position(),rear=routePoint(trail,travel,Math.max(0,distance-spacing));progress=projectRoute(points,s,lead[0],lead[2]).s;
-  goat.position.fromArray(lead);goat.position.y=(surface(lead[0],lead[2])?.y??lead[1])+.08;if(progress<boardEnd)goat.position.y=Math.max(goat.position.y,lead[1]+.08);root.position.fromArray(rear);root.position.y=(surface(rear[0],rear[2])?.y??rear[1])+.08;if(projectRoute(points,s,rear[0],rear[2]).s<boardEnd)root.position.y=Math.max(root.position.y,rear[1]+.08);
+ function tick(dt,rotation){const old=root.position.clone(),before=goat.position.clone(),walking=moving();distance+=Math.sign(goal-distance)*Math.min(Math.abs(goal-distance),3*dt);
+  if(distance!==placedAt){
+   placedAt=distance;
+   const lead=position(),rear=routePoint(trail,travel,Math.max(0,distance-spacing));
+   progress=projectRoute(points,s,lead[0],lead[2]).s;
+   goat.position.fromArray(lead);goat.position.y=(surface(lead[0],lead[2])?.y??lead[1])+.08;if(progress<boardEnd)goat.position.y=Math.max(goat.position.y,lead[1]+.08);
+   root.position.fromArray(rear);root.position.y=(surface(rear[0],rear[2])?.y??rear[1])+.08;if(projectRoute(points,s,rear[0],rear[2]).s<boardEnd)root.position.y=Math.max(root.position.y,rear[1]+.08);
+  }
   right.set(1,0,0).applyQuaternion(rotation);clock+=dt;if(walking){const face=goat.position.clone().sub(before).dot(right)>0;tex.repeat.x=face?-.1:.1;tex.offset.x=(Math.floor(clock/.08)%10+(face?1:0))*.1;}else tex.offset.x=tex.repeat.x<0?.1:0;setFrame(root.position.distanceTo(old)>.001,root.position.clone().sub(old).dot(right)>0,clock);shadow.position.copy(goat.position);shadow.position.y+=.025;
   canvas.dataset.journeyPhase=phase();canvas.dataset.routeProgress=progress.toFixed(2);canvas.dataset.rockGoatPosition=goat.position.toArray().join(',');document.querySelector('#continue').disabled=moving()||phase()==='ended';document.querySelector('#back').disabled=moving()||distance<=spacing+.1;
   if(!moving()){if(hintAt!==progress){updateHint();hintAt=progress;}marker.visible=!!hint;if(hint){marker.position.fromArray(hint);marker.position.y=Math.max(hint[1],surface(hint[0],hint[2])?.y??hint[1])+.22;canvas.dataset.nextClickPosition=marker.position.toArray().join(',');}else canvas.dataset.nextClickPosition='';if(walking||status.textContent.includes('载入'))status.textContent=phase()==='ended'?'穿过树林，走向冰川羊背石…':'点击光圈继续探索 · 也可以往回走';}else marker.visible=false;

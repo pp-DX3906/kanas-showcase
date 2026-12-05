@@ -1,8 +1,11 @@
 import {sceneSession} from './scene-session.js?v=full-route-20261205';
-import {scenes} from './scene-catalog.js?v=full-route-20261205';
-import {decodeGrass} from './forest-meadow/grass-data.mjs';
+import {scenes} from './scene-catalog.js?v=entry-fast-20261206';
+import {decodeGrass} from './forest-meadow/grass-data.mjs?v=entry-fast-20261206';
 
 export function grassUrl(id){const asset=scenes[id].grass;return typeof DecompressionStream!=='undefined'?asset.packed:asset.url;}
+export function chunkUrl(chunk,scene) {
+ return new URL((typeof DecompressionStream!=='undefined'?chunk.gzip:null)??chunk.url??chunk.bin,scene.manifest).href;
+}
 export async function loadSceneGrass(){
  const session=sceneSession(),asset=scenes[session.id].grass,url=grassUrl(session.id);
  const buffer=await streamBytes({url,gzip:url});
@@ -12,7 +15,7 @@ export async function loadSceneGrass(){
 }
 
 export async function streamBytes(chunk){
- const session=sceneSession(),url=new URL((typeof DecompressionStream!=='undefined'?chunk.gzip:null)??chunk.url??chunk.bin,scenes[session.id].manifest).href;
+ const session=sceneSession(),url=chunkUrl(chunk,scenes[session.id]);
  let buffer=await session.bytes(url);session.release(url);
  const bytes=new Uint8Array(buffer);if(bytes[0]===31&&bytes[1]===139)buffer=await new Response(new Blob([buffer]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
  return buffer;

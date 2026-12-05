@@ -1,5 +1,5 @@
 import {sceneSession,disposeScene} from '../../scene-session.js?v=full-route-20261205';
-import {streamModels,loadSceneGrass} from '../../scene-stream.js?v=full-route-20261205';
+import {streamModels,loadSceneGrass} from '../../scene-stream.js?v=entry-fast-20261206';
 import {createRenderBudget,rendererOptions} from '../../render-budget.js';
 const session=sceneSession(),renderBudget=createRenderBudget();
 import {loadBytes} from '../asset-loader.js';
@@ -10,7 +10,7 @@ import {createMeadowObservations} from './meadow-observations.js?v=three-quarter
 import {cameraHeight,smoothCameraHeight} from './camera-safety.mjs';
 import {isLivestock} from './livestock.mjs';
 import {lambFrame} from './lamb-animation.mjs';
-import {createJourney} from './meadow-journey.js?v=full-route-20261205';
+import {createJourney,loadJourneyAssets} from './meadow-journey.js?v=entry-fast-20261206';
 let journey=null,inCloseup=false,updateObservations=()=>{};
 import {addWildlife} from './wildlife.js?v=three-quarter-20261111';
 let updateWildlife=()=>{},animalStory=null;
@@ -42,7 +42,7 @@ function setLambFrame(moving){const frame=lambFrame(walkTime,moving,face<0);tex.
 function place(){const p=floorAt(start.x,start.z);root.position.copy(p??start);root.position.y+=.08;target=null;marker.visible=false;walkTime=0;face=1;idleFrame();status.textContent='点光圈，和小羊一起探索草甸';}
 async function json(path){const r=await fetch(path);if(!r.ok)throw Error(`载入失败 ${path}`);return r.json();}
 try{
- const manifest=await session.manifest();const [pigments,meta,prototype,windBuffer,cloudBuffer,grain,grassBuffer]=await Promise.all([json('./assets/pigments.json'),json('./assets/scene.json'),json('./assets/grass-prototype.json'),loadBytes(new URL('./assets/wind-field.bin',import.meta.url).href),loadBytes(new URL('../assets/cloud-field.bin',import.meta.url).href),new THREE.TextureLoader().loadAsync('../assets/mountain-grain.png'),loadSceneGrass()]);
+ const [manifest,pigments,meta,prototype,windBuffer,cloudBuffer,grain,journeyAssets]=await Promise.all([session.manifest(),json('./assets/pigments.json'),json('./assets/scene.json'),json('./assets/grass-prototype.json'),loadBytes(new URL('./assets/wind-field.bin',import.meta.url).href),loadBytes(new URL('../assets/cloud-field.bin',import.meta.url).href),new THREE.TextureLoader().loadAsync('../assets/mountain-grain.png'),loadJourneyAssets()]);
  sceneMeta=meta;configureEnvironment(meta,windBuffer,cloudBuffer,grain);scene.background=null;skyMesh=makeSky(meta);scene.add(skyMesh);renderer.getDrawingBufferSize(screenSize.value);
  camera.fov=meta.fov;camera.updateProjectionMatrix();homePosition.set(6,9,44);homeTarget.copy(homePosition).add(new THREE.Vector3(-.30,.035,-.953).multiplyScalar(75));
  // Use the original low camera direction. All later dragging changes only X/Z position.
@@ -58,10 +58,10 @@ try{
  scene.add(gltf.scene);gltf.scene.updateMatrixWorld(true);
  gltf.scene.traverse(o=>{if(!o.isMesh)return;const n=o.name.toLowerCase().replaceAll('_',' ');if(n.includes('continuous shoreline')||n.includes('bank transition')||n.includes('long irregular lake meadow'))grounds.push(o);if(n.includes('pine')||n.includes('stone')){const box=new THREE.Box3().setFromObject(o);obstacles.push({box,center:box.getCenter(new THREE.Vector3()),radius:n.includes('pine')?.65:.5});}});
  }
- await streamModels(manifest.entry,GLTFLoader,acceptModel);
+ const [grassBuffer]=await Promise.all([loadSceneGrass(),streamModels(manifest.entry,GLTFLoader,acceptModel)]);
  if(!grounds.length)throw Error('没有找到可行走地形');
  grassInfo=addOriginalGrass(scene,grassBuffer,prototype,pigments);canvas.dataset.grassCount=grassInfo.count;canvas.dataset.grassReady='true';
- place();journey=await createJourney(scene,{root,setFrame:(moving,rightward,time)=>{walkTime=time;face=rightward?-1:1;setLambFrame(moving);},surface:floorAt,shadowMaterial:shadow.material,canvas,status,marker,onApproach:session.prefetchNext,onExit:session.next});start.copy(journey.start);homePosition.set(start.x+15,start.y+4.5,start.z+22);homeTarget.copy(homePosition).add(new THREE.Vector3(-.30,.035,-.953).multiplyScalar(75));homeView();syncFollow();loadedAt=performance.now();ready=true;loading.classList.add('hidden');
+ place();journey=createJourney(scene,{root,assets:journeyAssets,setFrame:(moving,rightward,time)=>{walkTime=time;face=rightward?-1:1;setLambFrame(moving);},surface:floorAt,shadowMaterial:shadow.material,canvas,status,marker,onApproach:session.prefetchNext,onExit:session.next});start.copy(journey.start);homePosition.set(start.x+15,start.y+4.5,start.z+22);homeTarget.copy(homePosition).add(new THREE.Vector3(-.30,.035,-.953).multiplyScalar(75));homeView();syncFollow();loadedAt=performance.now();ready=true;loading.classList.add('hidden');
  session.defer(async()=>{await streamModels(manifest.deferred,GLTFLoader,acceptModel);if(session.disposed)return;updateWildlife=await addWildlife(scene,{camera,surface:(x,z)=>floorAt(x,z)?.y??NaN,clear:(x,z,margin=1)=>!obstacles.some(o=>Math.hypot(o.center.x-x,o.center.z-z)<o.radius+margin),canvas});animalStory=await createAnimalStory({scene,camera,surface:(x,z)=>floorAt(x,z)?.y??NaN,clear:(x,z,margin)=>!obstacles.some(o=>Math.hypot(o.center.x-x,o.center.z-z)<o.radius+margin),canvas});updateObservations=createMeadowObservations({camera,story:animalStory,actors:updateWildlife.observations,onViewChange:open=>{inCloseup=open;if(open)marker.visible=false;else{autoFollow=true;syncFollow();}}});canvas.dataset.detailsReady='true';}).catch(error=>{if(!session.disposed)console.error(error);});
 
  window.demo={scene,camera,root,grounds,grassCount:grassInfo.count,get target(){return target},get ready(){return ready},get pan(){return panOffset.toArray()},get lockedRotation(){return lockedRotation.toArray()}};

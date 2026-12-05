@@ -2,7 +2,8 @@ import * as THREE from 'three';
 import {GLTFLoader} from '../forest-meadow/meadow/vendor/GLTFLoader.js';
 import {pigmentMaterial,addOriginalGrass,clock,strength,configureEnvironment,makeSky,mountainMaterial,screenSize,cloudTime} from '../forest-meadow/meadow/pigment.js';
 import {cameraOffset} from './motion.mjs';
-import {loadGrass} from '../forest-meadow/asset-loader.js';
+import {loadBytes,loadGrass} from '../forest-meadow/asset-loader.js?v=entry-fast-20261206';
+import {scenes} from '../scene-catalog.js?v=entry-fast-20261206';
 import {createRenderBudget,rendererOptions} from '../render-budget.js';
 
 const sourceAssets=new URL('./assets/',import.meta.url);
@@ -35,23 +36,23 @@ function resize(){
 addEventListener('resize',resize);
 resize();
 
-async function get(url,binary=false){
+async function get(url){
  const response=await fetch(url);
  if(!response.ok)throw Error('Unable to load '+url);
- return binary?response.arrayBuffer():response.json();
+ return response.json();
 }
 const meadowFile=name=>new URL(name,meadowAssets);
 const sourceFile=name=>new URL(name,sourceAssets);
 try{
  const loader=new GLTFLoader();
  const [land,pigments,info,prototype,grass,wind,cloud,grain,placements,...animals]=await Promise.all([
-  loader.loadAsync(sourceFile('meadow.glb').href),
+  loadBytes(sourceFile('meadow.glb').href).then(bytes=>loader.parseAsync(bytes,sourceAssets.href)),
   get(meadowFile('pigments.json')),
   get(meadowFile('scene.json')),
   get(meadowFile('grass-prototype.json')),
-  loadGrass(meadowFile('grass.bin').href),
-  get(meadowFile('wind-field.bin'),true),
-  get(meadowFile('cloud-field.bin'),true),
+  loadGrass(scenes.meadow.grass.url,scenes.meadow.grass.packed),
+  loadBytes(meadowFile('wind-field.bin').href),
+  loadBytes(new URL('../forest-meadow/assets/cloud-field.bin',import.meta.url).href),
   new THREE.TextureLoader().loadAsync(meadowFile('mountain-grain.png').href),
   get(sourceFile('placements.json')),
   ...['cow-a','cow-b','goat'].map(id=>loader.loadAsync(sourceFile(id+'.glb').href))
@@ -70,7 +71,7 @@ try{
   const mixer=new THREE.AnimationMixer(group);for(const clip of asset.animations){const tracks=clip.tracks.filter(t=>t.name.endsWith('.morphTargetInfluences'));if(tracks.length)mixer.clipAction(new THREE.AnimationClip(clip.name,clip.duration,tracks)).play();}mixer.setTime(4);mixers.push(mixer);
  });
  const count=scene.children.filter(o=>o.userData.animal).length;if(count!==3)throw Error('Animal count mismatch');
- canvas.dataset.animalCount=String(count);canvas.dataset.animals='cow-a,cow-b,goat';canvas.dataset.grassCount=String(grassInfo.count);canvas.dataset.ready='true';canvas.dataset.renderer='realtime-webgl';ready=true;last=performance.now();update();canvas.hidden=false;requestAnimationFrame(animate);
+ canvas.dataset.animalCount=String(count);canvas.dataset.animals='cow-a,cow-b,goat';canvas.dataset.grassCount=String(grassInfo.count);canvas.dataset.ready='true';canvas.dataset.renderer='realtime-webgl';ready=true;last=performance.now();update();canvas.hidden=false;requestAnimationFrame(()=>{canvas.dataset.visible='true';requestAnimationFrame(animate);});
 }catch(error){
  renderer.dispose();
  console.error('实时草甸加载失败',error);
