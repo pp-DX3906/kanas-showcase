@@ -1,0 +1,36 @@
+{
+  "deer": {
+    "source": "鹿.gif",
+    "width": 235,
+    "height": 198,
+    "columns": 4,
+    "rows": 2,
+    "frameMs": [
+      80,
+      90,
+      80,
+      80,
+      90,
+      80,
+      80,
+      80
+    ]
+  },
+  "wolf": {
+    "source": "小狼.gif",
+    "width": 164,
+    "height": 105,
+    "columns": 4,
+    "rows": 2,
+    "frameMs": [
+      80,
+      90,
+      80,
+      80,
+      90,
+      80,
+      80,
+      80
+    ]
+  }
+}

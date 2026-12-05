@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f2ce3c"><meta name="description" content="沿喀纳斯湖东岸，选择湖岸、森林、草甸、冰川羊背石或吐鲁克岩画，开启一段徒步。"><title>吐鲁克 · 岩画徒步全路线</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{background:#f2ce3c;color:#365841;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}button,a{font:inherit}.stop{text-decoration:none}#water{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#landscape{position:fixed;inset:0;width:100%;height:100%;display:block}header{position:fixed;top:clamp(24px,5vh,55px);left:clamp(24px,4.4vw,76px);pointer-events:none;z-index:2}header .eyebrow{font-size:10px;letter-spacing:4px;margin-bottom:15px;opacity:.8}h1{font-size:clamp(25px,2.7vw,40px);font-weight:500;letter-spacing:.15em;line-height:1.5;margin:0}header p{font-size:12px;letter-spacing:.1em;line-height:1.9;margin:10px 0 0;opacity:.83}.north{position:fixed;right:38px;top:35px;display:flex;align-items:center;gap:9px;font-size:11px;letter-spacing:2px;opacity:.75}.north svg{width:17px;height:33px}#markers{position:fixed;inset:0;pointer-events:none}.stop{position:absolute;pointer-events:auto;transform:translate(-22px,-22px);border:0;padding:0;background:none;color:#365841;cursor:pointer;display:flex;align-items:center;text-align:left;white-space:nowrap;isolation:isolate}.orb{height:44px;width:44px;display:grid;place-items:center;position:relative;flex-shrink:0}.orb:before,.orb:after{content:"";position:absolute;border-radius:50%;inset:7px;background:rgba(255,246,173,.18);border:1px solid rgba(255,252,210,.85);box-shadow:0 0 14px 5px rgba(255,239,131,.56)}.orb:after{inset:-1px;border-color:rgba(255,248,201,.55);background:none;box-shadow:none;animation:breathe 3s ease-out infinite;animation-delay:var(--delay)}.orb span{position:relative;font-size:11px;color:#fdf7ca;background:#3e6b4d;border-radius:50%;height:20px;width:20px;display:grid;place-items:center}.label{position:relative;margin-left:10px;padding:12px 22px 13px;border-radius:24px 20px 23px 19px;background:linear-gradient(110deg,rgba(255,249,201,.93),rgba(251,225,126,.83));box-shadow:0 3px 18px #79692313;backdrop-filter:blur(6px);font-size:15px;letter-spacing:.08em;transition:transform .25s,background .25s}.label small{display:block;font-size:9px;letter-spacing:.16em;opacity:.6;margin-top:4px}.label:before{content:"";position:absolute;width:11px;height:1px;left:-11px;top:50%;background:#fff7c4aa}.stop:hover .label,.stop:focus-visible .label{transform:translateX(5px);background:#fff4b7}.stop:focus-visible{outline:none}.stop:focus-visible .label{outline:2px solid #365841;outline-offset:4px}.stop:hover .orb span{background:#b4796d}.hint{position:fixed;bottom:30px;left:50%;transform:translateX(-50%);padding:14px 30px;border-radius:30px 28px 31px 23px;background:linear-gradient(105deg,#fff8d4da,#f7dd88d9);backdrop-filter:blur(10px);font-size:13px;letter-spacing:.08em;white-space:nowrap;box-shadow:0 4px 30px #485f3410}.hint .dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#638254;margin-right:10px;vertical-align:2px}.caption{position:fixed;bottom:33px;left:clamp(24px,4.4vw,76px);font-size:9px;letter-spacing:.18em;opacity:.55;line-height:1.8}.lake-name{position:fixed;pointer-events:none;font-size:13px;letter-spacing:.65em;color:#eef7cf;opacity:.64;writing-mode:vertical-rl;transform:translate(-50%,-50%)}.entrance{pointer-events:none;position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:#456b5228;backdrop-filter:blur(5px);opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}.entrance.open{pointer-events:auto;opacity:1;visibility:visible}.entry-panel{position:relative;min-width:350px;max-width:calc(100vw - 36px);text-align:center;padding:38px 40px 25px;border-radius:40px 33px 38px 30px;background:linear-gradient(120deg,#fff8d8f5,#f5df8beb);box-shadow:0 12px 100px #264b4222;transform:translateY(10px);transition:transform .4s}.open .entry-panel{transform:translateY(0)}.entry-ring{width:38px;height:38px;border:1px solid #64835d66;border-top-color:#537346;border-radius:50%;margin:0 auto 23px;animation:turn 4s linear infinite}.entry-panel p{font-size:19px;letter-spacing:.07em;margin:0;line-height:1.7;font-weight:500}.back{display:block;margin:23px auto 0;border:0;border-bottom:1px solid #56724b44;background:none;padding:6px 2px;color:#4d6a48;font-size:11px;letter-spacing:.1em;cursor:pointer}.back:focus-visible{outline:2px solid #365841;outline-offset:5px}@keyframes breathe{0%{transform:scale(.75);opacity:.85}85%,100%{transform:scale(1.5);opacity:0}}@keyframes turn{to{transform:rotate(360deg)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}@media(max-width:650px){header{top:25px;left:23px}header .eyebrow{font-size:8px;letter-spacing:2px;margin-bottom:8px}h1{font-size:25px;letter-spacing:.1em}header p{font-size:10px}.north{top:28px;right:20px}.label{font-size:12px;padding:10px 14px;margin-left:3px}.label small{font-size:8px;margin-top:3px}.stop:nth-child(-n+3){flex-direction:row-reverse;transform:translate(calc(-100% + 22px),-22px)}.stop:nth-child(-n+3) .label{margin-left:0;margin-right:3px}.stop:nth-child(-n+3) .label:before{left:auto;right:-7px;width:7px}.hint{bottom:24px;font-size:11px;padding:13px 20px}.caption{display:none}.entry-panel{min-width:310px;padding:32px 24px 23px}.entry-panel p{font-size:17px}}
+@media(min-width:651px) and (max-width:1100px){.label{font-size:13px;padding:8px 18px 9px}.label small{font-size:8px;margin-top:3px}}
+
+/* Soft, irregular translucent panels follow the supplied button references. */
+.stop{transform:translate(-20px,-24px)}
+.orb{display:none}
+.label{margin:0;padding:10px 25px 11px;border-radius:27% 19% 24% 16% / 32% 28% 36% 25%;background:linear-gradient(110deg,#fff4c9ed 8%,#ffedb0d9 52%,#f6dc85c9 76%,#ffe5a4df);color:#345b4d;box-shadow:none;backdrop-filter:blur(9px)}
+.label:before{display:none}.label small{opacity:.72;letter-spacing:.1em}
+.stop:nth-child(2) .label{border-radius:20% 26% 18% 25% / 31% 27% 35% 28%}
+.stop:nth-child(3) .label{border-radius:24% 18% 28% 17% / 33% 30% 27% 32%}
+.stop:hover .label,.stop:focus-visible .label{transform:translateY(-2px);background:linear-gradient(110deg,#fff8dcf5,#fff0b8e8 65%,#ffe7a9ef)}
+.hint,.entry-panel{background:linear-gradient(110deg,#fff4c9ed 8%,#ffedb0d9 52%,#f6dc85c9 76%,#ffe5a4df);box-shadow:none;border-radius:21% 17% 23% 15% / 37% 28% 34% 29%;backdrop-filter:blur(9px)}
+.hint .dot{display:none}.hint{padding:16px 30px}
+.back{border:0;border-radius:40% 32% 37% 30% / 45% 36% 42% 32%;padding:11px 24px;background:#fff9ddbd;font-size:14px}
+@media(max-width:650px){.stop:nth-child(-n+3){transform:translate(calc(-100% + 20px),-24px)}.stop:nth-child(-n+3) .label{margin:0}.label{padding:12px 19px}.hint{padding:15px 24px}}
+
+/* Curved masks add uneven edges along the sides as well as the corners. */
+.label,.hint,.entry-panel,.back{border-radius:0!important;-webkit-clip-path:url(#panel-edge-a);clip-path:url(#panel-edge-a)}
+.stop:nth-child(even) .label{-webkit-clip-path:url(#panel-edge-b);clip-path:url(#panel-edge-b)}
+.stop:focus-visible{outline:2px solid #365841;outline-offset:4px;border-radius:16px}
+
+#map-scene{position:fixed;inset:-80px;touch-action:none;cursor:grab;outline:none}
+#map-scene.dragging{cursor:grabbing}
+#map-scene #landscape,#map-scene #water,#map-scene #markers{position:absolute}
+#map-scene:focus-visible{outline:2px solid #365841;outline-offset:-84px}
+</style></head>
+<body>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute"><defs><clipPath id="panel-edge-a" clipPathUnits="objectBoundingBox"><path transform="scale(.01)" d="M1 31 C1 14 3 6 9 6 C17 7 21 1 30 5 C40 8 43 11 53 8 C62 4 69 2 78 5 C87 9 96 4 96 15 C100 24 96 32 98 43 C100 57 95 61 96 75 C97 91 92 98 83 94 C75 91 69 97 58 92 C48 88 44 99 32 96 C22 92 19 100 10 92 C2 89 0 88 1 75 C3 59 -1 49 1 31 Z"/></clipPath><clipPath id="panel-edge-b" clipPathUnits="objectBoundingBox"><path transform="scale(.01)" d="M2 25 C4 5 7 11 15 8 C25 2 34 10 43 4 C54 1 63 12 70 8 C84 2 94 8 95 17 C101 29 95 37 98 53 C100 75 99 87 90 92 C79 99 75 89 62 94 C50 99 48 87 37 91 C25 98 17 89 9 94 C-2 91 4 84 1 69 C-1 48 4 43 2 25 Z"/></clipPath></defs></svg>
+<div id="map-scene" tabindex="0" role="region" aria-label="可拖动路线地图，也可使用方向键轻微移动">
+<canvas id="landscape" aria-label="喀纳斯湖东岸岩画徒步路线俯视地图，路线由南向北连接湖岸、森林、草甸、冰川羊背石和吐鲁克岩画五段"></canvas>
+
+<canvas id="water" aria-hidden="true"></canvas>
+<nav id="markers" aria-label="选择路线段"></nav>
+</div>
+<div class="north" aria-label="上方为北"><svg viewBox="0 0 20 40" aria-hidden="true"><path d="M10 2 4 25 10 20 16 25Z" fill="currentColor"/><path d="M10 20V38" stroke="currentColor"/></svg>N</div>
+
+<div class="caption">吐鲁克 · 岩画徒步<br>路线示意 / 北 ↑</div>
+<div class="entrance" id="entrance" role="dialog" aria-modal="true" aria-labelledby="entry-text" aria-hidden="true"><div class="entry-panel"><div class="entry-ring" aria-hidden="true"></div><p id="entry-text" aria-live="polite"></p><button class="back" id="back">返回地图</button></div></div>
+<script type="module">
+import {enterSite} from "../site-entry.js";
+if(!enterSite("map"))(()=>{'use strict';
+const canvas=document.getElementById('landscape'),ctx=canvas.getContext('2d'),markers=document.getElementById('markers');
+const stops=[{name:'湖岸',href:'../journey.html?v=forest-model-20261205&scene=lake',x:1076,y:816,sub:'01 / 湖水与木栈道'},{name:'森林',href:'../journey.html?v=forest-model-20261205&scene=forest',x:1080,y:700,sub:'02 / 松林深处'},{name:'草甸',href:'../journey.html?v=forest-model-20261205&scene=meadow',x:1010,y:594,sub:'03 / 花甸与缓坡'},{name:'冰川羊背石',href:'../journey.html?v=forest-model-20261205&scene=glacial-rock',x:944,y:504,sub:'04 / 冰川的痕迹'},{name:'吐鲁克岩画',href:'../journey.html?v=forest-model-20261205&scene=rock-art',x:876,y:405,sub:'05 / 岩画终点'}];
+const lake=new Path2D('M680 -80 L1070 -80 Q1090 70 1040 130 Q1010 190 900 220 Q870 250 886 280 Q900 315 860 355 Q820 390 812 425 Q805 448 850 478 L906 520 Q930 540 943 576 Q980 625 1010 660 Q1040 700 1058 740 Q1070 770 1030 800 Q1000 830 980 845 Q965 860 960 895 Q955 920 980 950 L1000 990 L1040 1030 L1070 1100 L1035 1140 L1000 1045 L966 1000 L946 954 L940 918 L939 895 Q905 865 862 825 Q800 790 760 770 Q715 750 726 720 Q744 675 735 650 Q715 620 679 590 Q640 560 595 520 Q547 480 525 430 Q490 380 507 330 L520 285 Q525 250 547 220 L575 150 Q610 110 640 60 L665 0 Z');
+const route=new Path2D('M1074 850 Q1083 830 1076 816 C1067 792 1094 766 1090 746 S1081 717 1080 700 C1077 668 1048 638 1030 624 S1017 605 1010 594 C995 562 975 548 960 528 S946 516 944 504 C930 484 890 465 882 445 S874 420 876 405 Q881 383 895 372');
+let seed=329781;function random(){seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)/4294967296}const rnd=(a,b)=>a+(b-a)*random();
+function blob(x,y,r,color,stretch=1){ctx.beginPath();for(let i=0;i<12;i++){let a=i*Math.PI/6,rr=r*(.73+random()*.3);const px=x+Math.cos(a)*rr*stretch,py=y+Math.sin(a)*rr;if(i)ctx.lineTo(px,py);else ctx.moveTo(px,py)}ctx.closePath();ctx.fillStyle=color;ctx.fill()}
+function tree(x,y,r,color){
+ctx.save();ctx.translate(x,y);
+ctx.fillStyle='#164e4930';ctx.beginPath();ctx.ellipse(r*.65,2,r*1.1,r*.38,-.35,0,7);ctx.fill();
+ctx.fillStyle='#806047';ctx.beginPath();ctx.moveTo(-r*.12,2);ctx.lineTo(-r*.07,-r*2.6);ctx.lineTo(r*.08,-r*2.6);ctx.lineTo(r*.13,2);ctx.fill();
+for(let tier=0;tier<5;tier++){let tip=-r*(3.1-tier*.48),width=r*(.25+tier*.16),base=tip+r*.95;
+ctx.beginPath();ctx.moveTo(0,tip);ctx.lineTo(width*.38,tip+r*.36);ctx.lineTo(width*.25,tip+r*.42);ctx.lineTo(width,base);ctx.lineTo(width*.36,base-r*.05);ctx.lineTo(width*.48,base+r*.16);ctx.lineTo(-width,base-r*.05);ctx.lineTo(-width*.5,tip+r*.49);ctx.lineTo(-width*.7,tip+r*.45);ctx.closePath();ctx.fillStyle=color;ctx.fill();
+ctx.beginPath();ctx.moveTo(0,tip);ctx.lineTo(width*.12,base);ctx.lineTo(-width,base-r*.05);ctx.closePath();ctx.fillStyle='#e3dc7635';ctx.fill();}
+ctx.restore()}
+// A static pixel texture keeps the grain crisp at every map scale.
+const grain=document.createElement('canvas');grain.width=grain.height=256;
+const grainCtx=grain.getContext('2d'),grainPixels=grainCtx.createImageData(256,256);
+for(let i=0;i<grainPixels.data.length;i+=4){let v=Math.floor(random()*256);grainPixels.data[i]=grainPixels.data[i+1]=grainPixels.data[i+2]=v;grainPixels.data[i+3]=255}
+grainCtx.putImageData(grainPixels,0,0);
+function screenPoint(x,y){const t=ctx.getTransform();return [t.a*x+t.c*y+t.e,t.b*x+t.d*y+t.f]}
+function onLake(x,y){return ctx.isPointInPath(lake,...screenPoint(x,y))}
+function nearRoute(x,y){return stops.some(s=>Math.hypot(x-s.x,y-s.y)<36)}
+function drawWorld(){seed=329781;ctx.fillStyle='#f2ce3c';ctx.fillRect(-300,-200,2200,1500);
+// Broad landforms echo the real map's folds, kept simple at this scale.
+const hills=[['#a9bb51','M1090 -100 Q1160 110 1080 258 Q1150 325 1390 180 L1730 60 L1720 -120Z'],['#e6a9bc','M1210 180 Q1170 296 1050 372 Q1150 368 1415 285 L1740 210 L1740 110Z'],['#80a16b','M1130 385 Q1080 438 1085 483 Q1230 499 1430 410 L1750 340 L1740 270 Q1440 355 1130 385Z'],['#b0bd62','M1110 525 Q1070 576 1130 603 Q1390 560 1750 467 L1750 390 Q1430 491 1110 525Z'],['#91aa51','M1150 653 Q1100 687 1160 720 Q1360 713 1750 595 L1740 515 Q1470 628 1150 653Z'],['#b9bc68','M1160 784 Q1130 828 1190 866 Q1460 842 1740 716 L1750 646 Q1470 766 1160 784Z'],['#a4b953','M-120 20 Q170 26 370 181 L600 230 Q380 268 80 171 L-120 142Z'],['#6e9a60','M-120 292 Q190 222 475 292 L520 396 Q390 321 60 397 L-120 430Z'],['#abb956','M-80 518 Q170 371 470 480 L607 563 Q440 503 210 587 L-80 657Z'],['#8fa946','M-80 769 Q200 593 546 664 L716 752 Q475 708 193 844 L-80 938Z'],['#b6bd65','M-100 1110 Q228 854 634 872 L834 941 Q580 945 289 1100Z']];
+for(const [col,path]of hills){ctx.fillStyle=col;ctx.fill(new Path2D(path))}
+// Muted green clearings and grain belong to the same painted golden meadow.
+for(let i=0;i<235;i++){let x=rnd(-100,1710),y=rnd(-100,1190);if(!onLake(x,y))blob(x,y,rnd(10,42),['#b8c253','#a7b84c','#edce3f','#d7c541'][i%4],rnd(.8,2.4))}
+ctx.fillStyle='#16bfc7';ctx.fill(lake);
+ctx.save();ctx.clip(lake);for(let i=0;i<3100;i++){let x=rnd(460,1100),y=rnd(-50,1150);ctx.fillStyle=i%3?'#79c4b02a':'#e9dda925';ctx.fillRect(x,y,rnd(.5,1.4),rnd(.5,1.2))}
+for(let i=0;i<88;i++){let x=rnd(520,1040),y=rnd(0,1060);ctx.strokeStyle='#9bd7c136';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+rnd(5,23),y);ctx.stroke()}ctx.restore();
+// Faceted yellow grass breaks up the broad meadow surfaces.
+for(let i=0;i<7500;i++){let x=rnd(-160,1800),y=rnd(-100,1200);if(onLake(x,y)||nearRoute(x,y))continue;let h=rnd(3,10);ctx.fillStyle=['#f9d746','#e9cb35','#b5bd4d','#7d9b5266'][i%4];ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+rnd(1,4),y-h);ctx.lineTo(x+2,y-1);ctx.lineTo(x+5,y-h*.75);ctx.lineTo(x+4,y+1);ctx.closePath();ctx.fill()}
+// Woodland masses, distributed by the water and the folds of the hills.
+const forestColors=['#508977','#286e63','#7f9b43','#a5b04c','#538c79','#96aa40'];
+for(let i=0;i<1550;i++){let x=rnd(-70,1680),y=rnd(-70,1160);if(onLake(x,y)||nearRoute(x,y))continue;let meadow=Math.hypot((x-1040)/1.3,y-593)<110;let prob=x>1180?.66:x<510?.64:.38;if(meadow)prob=.045;if(random()>prob)continue;tree(x,y,rnd(7,15),forestColors[Math.floor(random()*forestColors.length)])}
+// Small coral and pink plants tie the overview to the illustrated scene palette.
+for(let i=0;i<330;i++){let x=rnd(-30,1650),y=rnd(10,1090);if(onLake(x,y)||nearRoute(x,y))continue;let color=i%3?'#ef9fc0':'#f2b2ca';ctx.strokeStyle='#7f984f';ctx.lineWidth=.8;for(let j=0;j<3;j++){let px=x+j*2.5,py=y+rnd(-2,3);ctx.beginPath();ctx.moveTo(px,py+4);ctx.lineTo(px,py-1);ctx.stroke();ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(px-1.2,py-1,1.35,2,-.5,0,7);ctx.ellipse(px+1.1,py-1.2,1.35,2,.6,0,7);ctx.fill()}}
+// A few clusters on the five playable segments, rather than tiny model detail.
+for(let i=0;i<82;i++){let x=rnd(1085,1185),y=rnd(647,827);if(!onLake(x,y)&&!nearRoute(x,y))tree(x,y,rnd(7,12),forestColors[i%6])}
+// Thin pink trail follows the east bank from the lakeshore to the petroglyphs.
+ctx.lineCap='round';ctx.lineJoin='round';ctx.strokeStyle='#916f6820';ctx.lineWidth=16;ctx.stroke(route);ctx.strokeStyle='#efa9ca';ctx.lineWidth=11;ctx.stroke(route);ctx.strokeStyle='#b8798d6b';ctx.lineWidth=11;ctx.setLineDash([.7,4]);ctx.stroke(route);ctx.setLineDash([]);
+// Lakeshore: three short piers.
+for(const [x,y,angle]of [[1061,789,-.3],[1065,815,-.15],[1069,839,.1]]){ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.fillStyle='#f1b2ce';ctx.fillRect(-24,-2,24,5);ctx.strokeStyle='#997d7255';ctx.lineWidth=.6;for(let i=-23;i<0;i+=3){ctx.beginPath();ctx.moveTo(i,-2);ctx.lineTo(i,3);ctx.stroke()}ctx.restore()}
+// Meadow: just a handful of pink flowers.
+for(let i=0;i<26;i++){let x=rnd(1037,1118),y=rnd(548,628);ctx.fillStyle=i%3?'#f59cbd':'#f5bbce';ctx.beginPath();ctx.arc(x,y,rnd(.9,1.6),0,7);ctx.fill()}
+// Sheepback rock: unequal curved ledges, pink highlights.
+ctx.save();ctx.translate(923,492);ctx.rotate(-.6);for(let i=0;i<4;i++){ctx.fillStyle=['#a16f82','#c68fa5','#f2bed0','#dba6b8'][i];ctx.beginPath();ctx.roundRect(-13+i*3,-11+i*5,29-i*2,8,3);ctx.fill()}ctx.restore();
+// Petroglyph cliff and its narrow viewing boardwalk.
+ctx.save();ctx.translate(902,393);ctx.rotate(.18);ctx.fillStyle='#b9857c';ctx.beginPath();ctx.roundRect(-3,-18,10,34,3);ctx.fill();ctx.fillStyle='#d7a2a9';ctx.fillRect(-3,-18,3,34);ctx.strokeStyle='#dcaa9c';ctx.lineWidth=1;for(let i=-12;i<14;i+=7){ctx.beginPath();ctx.moveTo(-2,i);ctx.lineTo(7,i+2);ctx.stroke()}ctx.fillStyle='#eac0bb';ctx.fillRect(-12,-17,3,35);ctx.restore();
+// A tiny southern settlement and path anchor the route in the real landscape.
+ctx.strokeStyle='#c9b47a';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(1095,1090);ctx.bezierCurveTo(1127,994,1084,951,1107,900);ctx.bezierCurveTo(1112,873,1093,860,1074,850);ctx.stroke();
+for(const [x,y,r]of [[1030,985,.3],[1065,968,.25],[1090,1002,.5],[1118,970,.1]]){ctx.save();ctx.translate(x,y);ctx.rotate(r);ctx.fillStyle='#cc987d';ctx.fillRect(-5,-4,12,8);ctx.fillStyle='#6c8a7c';ctx.beginPath();ctx.moveTo(-7,-4);ctx.lineTo(0,-8);ctx.lineTo(9,-4);ctx.lineTo(9,0);ctx.lineTo(-7,0);ctx.fill();ctx.restore()}
+
+}
+const buttons=[];for(const [i,s]of stops.entries()){let b=document.createElement(s.href?'a':'button');if(s.href)b.href=s.href;b.className='stop';b.setAttribute('aria-label','进入'+s.name+'段路线');b.style.setProperty('--delay',(-i*.47)+'s');b.innerHTML='<span class="orb"><span>'+String(i+1).padStart(2,'0')+'</span></span><span class="label">'+s.name+'<small>'+s.sub+'</small></span>';if(!s.href)b.addEventListener('click',()=>open(s,b));markers.appendChild(b);buttons.push(b)}
+let selected=null;const entrance=document.getElementById('entrance'),back=document.getElementById('back');function open(s,b){selected=b;document.getElementById('entry-text').textContent=s.name+'段路线正在准备中，可以先选择森林或草甸探索。';document.querySelector('.entry-ring').hidden=true;entrance.classList.add('open');entrance.setAttribute('aria-hidden','false');markers.inert=true;document.getElementById('map-scene').inert=true;back.focus();document.body.dataset.selected=s.name}function close(){entrance.classList.remove('open');entrance.setAttribute('aria-hidden','true');markers.inert=false;document.getElementById('map-scene').inert=false;selected?.focus();document.body.dataset.selected=''}back.onclick=close;entrance.addEventListener('click',e=>{if(e.target===entrance)close()});document.addEventListener('keydown',e=>{if(entrance.classList.contains('open')){if(e.key==='Escape')close();if(e.key==='Tab'){e.preventDefault();back.focus()}}});
+const water=document.getElementById('water'),waterCtx=water.getContext('2d');
+const stillWater=matchMedia('(prefers-reduced-motion: reduce)');
+const glints=Array.from({length:155},()=>({x:rnd(500,1080),y:rnd(-50,1130),phase:rnd(0,Math.PI*2),speed:rnd(.8,1.7),size:rnd(4,11)}));
+let waterFrame=0,lastWaterFrame=0;
+function drawWater(now){
+waterFrame=0;
+if(now-lastWaterFrame>33){
+lastWaterFrame=now;const t=stillWater.matches?0:now/1000;
+waterCtx.save();waterCtx.resetTransform();waterCtx.clearRect(0,0,water.width,water.height);waterCtx.restore();
+waterCtx.save();waterCtx.clip(lake);
+// Brief glints rise and fade independently, without flashing the whole lake.
+for(const glint of glints){
+const phase=t*glint.speed+glint.phase,light=Math.pow(Math.max(0,Math.sin(phase)),5);
+if(light<.025)continue;
+const x=glint.x+Math.sin(phase*.6)*12,y=glint.y+Math.cos(phase*.4)*5;
+waterCtx.globalAlpha=light*.95;waterCtx.fillStyle='#ffffed';waterCtx.beginPath();waterCtx.ellipse(x,y,glint.size*(1.4+light), .7+light*.8,0,0,Math.PI*2);waterCtx.fill();
+if(light>.65&&glint.size>8.5){waterCtx.globalAlpha=(light-.65)*1.6;waterCtx.fillRect(x-.55,y-3,.9,6)}
+waterCtx.globalAlpha=light*.18;waterCtx.beginPath();waterCtx.ellipse(x,y,glint.size*3.2,2.5,0,0,Math.PI*2);waterCtx.fill();
+}
+waterCtx.globalAlpha=.12;waterCtx.globalCompositeOperation='soft-light';waterCtx.fillStyle=waterCtx.createPattern(grain,'repeat');waterCtx.fillRect(460,-100,700,1300);
+waterCtx.restore();
+}
+if(!stillWater.matches&&!document.hidden)waterFrame=requestAnimationFrame(drawWater);
+}
+function updateWaterAnimation(){cancelAnimationFrame(waterFrame);waterFrame=0;lastWaterFrame=-Infinity;if(!document.hidden)drawWater(performance.now())}
+stillWater.addEventListener('change',updateWaterAnimation);
+document.addEventListener('visibilitychange',updateWaterAnimation);
+function resize(){let w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio||1,2);canvas.width=Math.round((w+160)*d);canvas.height=Math.round((h+160)*d);ctx.setTransform(d,0,0,d,0,0);ctx.fillStyle='#f2ce3c';ctx.fillRect(0,0,w+160,h+160);let scale,x,y;
+if(w<650){scale=Math.min(w/470,(h-160)/520);x=w*.25-876*scale;y=(h-411*scale)/2-405*scale;}else{scale=Math.max(w/1450,h/780);x=w*.60-1000*scale;y=h*.5-610*scale;}
+x+=80;y+=80;water.width=canvas.width;water.height=canvas.height;waterCtx.setTransform(d*scale,0,0,d*scale,d*x,d*y);updateWaterAnimation();
+ctx.translate(x,y);ctx.scale(scale,scale);drawWorld();
+ctx.save();ctx.setTransform(d,0,0,d,0,0);ctx.globalCompositeOperation='soft-light';ctx.globalAlpha=.38;ctx.fillStyle=ctx.createPattern(grain,'repeat');ctx.fillRect(0,0,w+160,h+160);ctx.restore();
+for(let i=0;i<stops.length;i++){buttons[i].style.left=(x+stops[i].x*scale)+'px';buttons[i].style.top=(y+stops[i].y*scale)+'px'}canvas.dataset.ready='true';}
+const scene=document.getElementById('map-scene');
+let panX=0,panY=0,drag=null;
+const clampPan=value=>Math.max(-28,Math.min(28,value));
+function panTo(x,y){panX=clampPan(x);panY=clampPan(y);scene.style.transform=`translate(${panX}px,${panY}px)`}
+scene.addEventListener('pointerdown',e=>{
+if(e.button!==0||e.target.closest('.stop')||drag)return;
+drag={id:e.pointerId,x:e.clientX,y:e.clientY,panX,panY};scene.setPointerCapture(e.pointerId);scene.classList.add('dragging');
+});
+scene.addEventListener('pointermove',e=>{if(drag&&e.pointerId===drag.id)panTo(drag.panX+(e.clientX-drag.x)*.28,drag.panY+(e.clientY-drag.y)*.28)});
+function endDrag(e){if(!drag||e.pointerId!==drag.id)return;drag=null;scene.classList.remove('dragging');if(scene.hasPointerCapture(e.pointerId))scene.releasePointerCapture(e.pointerId)}
+for(const event of ['pointerup','pointercancel','lostpointercapture'])scene.addEventListener(event,endDrag);
+scene.addEventListener('keydown',e=>{if(e.target!==scene)return;const delta={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,-8],ArrowDown:[0,8]}[e.key];if(delta){e.preventDefault();panTo(panX+delta[0],panY+delta[1])}});
+resize();addEventListener('resize',resize);
+})();
+</script></body></html>

@@ -1,0 +1,57 @@
+.encounter-ui{position:fixed;inset:0;pointer-events:none;color:#344f43;font-family:"PingFang SC","Microsoft YaHei",sans-serif;z-index:3}
+.encounter-ui button{font:inherit;color:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
+.encounter-ui button:focus-visible{outline:3px solid #fff;outline-offset:5px}
+.encounter-close{position:absolute;right:26px;top:23px;pointer-events:auto;padding:12px 25px;background:transparent;border:0!important;border-radius:0;font-size:15px}
+.encounter-close[hidden],.story-card[hidden],.encounter-tip[hidden],.sheep-actor[hidden]{display:none}
+.story-card{position:absolute;bottom:6.5vh;left:3.5vw;width:min(450px,43vw);box-sizing:border-box;pointer-events:auto;padding:22px 32px 21px;background:transparent;border:0;border-radius:0;isolation:isolate;animation:card-arrive .35s ease-out}
+.story-card::before{content:"";position:absolute;inset:-7px -12px -9px -8px;z-index:-1;background:linear-gradient(100deg,rgba(255,255,255,.64) 0%,rgba(255,255,255,.48) 42%,rgba(255,255,255,.24) 74%,rgba(255,255,255,.07) 100%);backdrop-filter:blur(7px);clip-path:url(#story-blob)}
+
+.story-card h1{font-size:26px;font-weight:600;letter-spacing:.07em;margin:0 0 12px}.story-card p{font-size:17px;line-height:1.95;letter-spacing:.025em;margin:0;white-space:pre-line}
+.story-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:16px}.story-actions button{min-height:43px;padding:10px 23px;border-radius:0;background:transparent;font-size:15px;transition:background .2s,transform .2s}.story-actions button:hover{background:transparent;transform:translateY(-1px)}.story-actions button.secondary{background:transparent}
+.encounter-hotspot{position:absolute;pointer-events:none;background:transparent;transform:translate(-50%,-50%);min-width:100px;min-height:65px;display:flex;align-items:flex-start;justify-content:center;isolation:isolate}
+.encounter-hotspot span{display:block;position:relative;isolation:isolate;white-space:nowrap;font-size:15px;letter-spacing:.08em;padding:12px 24px;min-width:160px;text-align:center;transform:translateY(-40px);opacity:0;transition:opacity .18s}
+.encounter-hotspot.is-hovered,.encounter-hotspot:focus-visible{pointer-events:auto}
+.encounter-hotspot.is-hovered span,.encounter-hotspot:focus-visible span{opacity:1}
+.encounter-hotspot[hidden]{display:none}
+.encounter-tip{position:absolute;left:50%;bottom:25px;transform:translateX(-50%);max-width:calc(100vw - 56px);padding:11px 24px;font-size:13px;letter-spacing:.06em;white-space:nowrap;text-align:center}
+.encounter-close,.story-actions button,.encounter-tip,.hint,.ecology-back,.forest-chase-button{isolation:isolate;background:transparent;border:0;border-radius:0}
+.story-actions button{position:relative}
+.ecology-back::before,.encounter-close::before,.story-actions button::before,.encounter-hotspot span::before,.encounter-tip::before,.hint::before,.forest-chase-button::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.57);backdrop-filter:blur(8px);clip-path:url(#label-blob);transition:background .2s}
+.ecology-back:hover::before,.encounter-close:hover::before,.story-actions button:hover::before,.encounter-hotspot.is-hovered span::before,.forest-chase-button:hover::before{background:rgba(255,255,255,.7)}
+.sheep-actor{position:absolute;transform:translate(-50%,-100%);pointer-events:none;will-change:left,top;opacity:0;transition:opacity .25s;}.sheep-actor .sprite-crop{position:relative;overflow:hidden;width:100%;height:100%}.sheep-actor .sheep-frame{position:absolute;width:202.5%;max-width:none;height:auto;left:-58.333%;top:-34.783%;filter:url(#sheep-chroma)}.sheep-frame[hidden]{display:none}.sheep-shadow{position:absolute;left:18%;bottom:3%;width:64%;height:8%;border-radius:50%;background:#39523828;filter:blur(4px);z-index:-1}
+@keyframes card-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media(max-width:650px){.encounter-tip{bottom:16px;font-size:11px;padding:11px 15px;white-space:normal;min-width:220px;line-height:1.6}.encounter-close{right:16px;top:16px;padding:10px 19px;font-size:13px}.story-card{left:16px;bottom:21px;width:calc(100vw - 32px);padding:18px 24px;max-height:none;overflow:visible;border-radius:0}.story-card h1{font-size:22px;margin-bottom:10px}.story-card p{font-size:15px;line-height:1.85;max-height:21vh;overflow:auto}.story-actions{margin-top:14px}.story-actions button{font-size:13px;min-height:39px;padding:8px 19px}.encounter-hotspot span{font-size:11px;padding:7px 12px}}
+@media(prefers-reduced-motion:reduce){.sheep-actor{transition:none}.story-card{animation:none}.story-actions button{transition:none}}
+
+.scene-fade{position:absolute;inset:0;background:#e4ddaa;opacity:0;pointer-events:none;transition:opacity .22s}.scene-fade.switching{opacity:.3}.encounter-ui .scene-fade{z-index:-1}
+
+.rock-hotspot{pointer-events:auto;min-width:112px;min-height:44px;transform:translate(0,-50%);align-items:center;padding:0}
+.rock-hotspot span{opacity:1;transform:none;min-width:112px;padding:12px 20px;font-size:14px}
+.rock-hotspot span::before{background:rgba(255,255,255,.66)}
+.rock-hotspot:hover span::before{background:rgba(255,255,255,.82)}
+@media(max-width:650px){.rock-hotspot,.rock-hotspot span{min-width:88px}.rock-hotspot span{font-size:12px;padding:10px 14px}}
+
+.story-card{max-height:calc(100dvh - 115px)}
+.story-card p{max-height:45vh;overflow:auto;scrollbar-width:thin}
+@media(max-width:650px){.story-card p{max-height:32vh}}
+
+.detail-film{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:2;opacity:0;pointer-events:none;transition:opacity .95s ease-in-out}
+.detail-film.is-visible{opacity:1}
+@media(prefers-reduced-motion:reduce){.detail-film{transition:opacity .15s}}
+
+.forest-chase-button {
+  position: fixed;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  min-height: 44px;
+  padding: 11px 18px;
+  color: #344f43;
+  font-weight: 500;
+  line-height: 1.2;
+  font-family: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.forest-chase-button:focus-visible {outline: 2px solid white;outline-offset: 3px}
+.forest-chase-button[hidden] {display: none}

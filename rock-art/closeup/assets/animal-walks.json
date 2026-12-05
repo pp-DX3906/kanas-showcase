@@ -1,0 +1,50 @@
+{
+  "lamb": {
+    "image": "./assets/lamb-walk.png",
+    "columns": 6,
+    "frameWidth": 256,
+    "frameHeight": 208,
+    "bounds": [78, 49, 189, 150],
+    "durations": [0.08, 0.09, 0.08, 0.08, 0.09, 0.08, 0.08, 0.09, 0.08, 0.08]
+  },
+  "adult": {
+    "image": "./assets/adult-walk.png",
+    "columns": 6,
+    "frameWidth": 256,
+    "frameHeight": 240,
+    "bounds": [32, 20, 256, 237],
+    "durations": [0.08, 0.09, 0.08, 0.08, 0.09, 0.08, 0.08, 0.09, 0.08, 0.08]
+  },
+  "ibex": {
+    "image": "./assets/ibex-walk.png",
+    "columns": 6,
+    "frameWidth": 256,
+    "frameHeight": 208,
+    "bounds": [16, 4, 231, 184],
+    "durations": [0.08, 0.09, 0.08, 0.08, 0.09, 0.08, 0.08, 0.09, 0.08, 0.08]
+  },
+  "cow": {
+    "image": "./assets/cow-walk.png",
+    "columns": 6,
+    "frameWidth": 256,
+    "frameHeight": 208,
+    "bounds": [26, 43, 256, 208],
+    "durations": [0.08, 0.09, 0.08, 0.08, 0.09, 0.08, 0.08, 0.09, 0.08, 0.08]
+  },
+  "deer": {
+    "image": "./assets/deer-walk.png",
+    "columns": 6,
+    "frameWidth": 242,
+    "frameHeight": 256,
+    "bounds": [6, 32, 241, 230],
+    "durations": [0.08, 0.09, 0.08, 0.08, 0.09, 0.08, 0.08, 0.08]
+  },
+  "wolf": {
+    "image": "./assets/wolf-walk.png",
+    "columns": 6,
+    "frameWidth": 242,
+    "frameHeight": 256,
+    "bounds": [47, 77, 211, 182],
+    "durations": [0.08, 0.09, 0.08, 0.08, 0.09, 0.08, 0.08, 0.08]
+  }
+}

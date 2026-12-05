@@ -1,0 +1,187 @@
+.rock-dialogue,
+.rock-explore-controls {
+  --rock-ink: #2d493e;
+  --rock-surface: linear-gradient(100deg, rgb(255 255 239 / 87%), rgb(252 249 222 / 73%) 56%, rgb(249 239 206 / 56%));
+  color: var(--rock-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color-scheme: light;
+}
+
+.rock-dialogue {
+  position: fixed;
+  z-index: 3;
+  bottom: max(4vh, 22px);
+  left: max(3.5vw, 22px);
+  box-sizing: border-box;
+  width: min(450px, 43vw);
+  padding: 22px 32px 21px;
+  isolation: isolate;
+  animation: rock-dialogue-appear .35s ease-out both;
+}
+
+.rock-dialogue-masks {
+  position: absolute;
+  pointer-events: none;
+}
+
+.rock-dialogue::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(255 255 239 / 83%), rgb(255 255 239 / 62%) 50%, rgb(255 255 239 / 26%));
+  backdrop-filter: blur(4px);
+  clip-path: url(#rock-story-edge);
+}
+
+.rock-dialogue h1 {
+  margin: 0 0 10px;
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: .075em;
+}
+
+.rock-dialogue p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.95;
+  letter-spacing: .025em;
+  text-wrap: pretty;
+}
+
+.rock-dialogue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 16px;
+}
+
+.rock-dialogue-actions button,
+.rock-dialogue-actions a,
+.rock-shortcuts button {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-height: 42px;
+  padding: 8px 21px;
+  border: 0;
+  border-radius: 13% 16% 14% 11% / 23% 22% 20% 24%;
+  background: linear-gradient(100deg, rgb(255 255 243 / 76%), rgb(255 255 243 / 48%));
+  color: inherit;
+  font: inherit;
+  font-size: 15px;
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.rock-dialogue-actions :is(button, a) {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+
+.rock-dialogue-actions :is(button, a)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(255 255 243 / 76%), rgb(255 255 243 / 39%));
+  clip-path: url(#rock-label-edge);
+}
+
+.rock-dialogue-actions :is(button, a):hover::before,
+.rock-shortcuts button:hover {
+  background: rgb(255 255 243 / 88%);
+}
+
+.rock-dialogue-actions :focus-visible,
+.rock-shortcuts :focus-visible {
+  outline: 2px solid var(--rock-ink);
+  outline-offset: 3px;
+}
+
+.rock-targets { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.rock-target {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.rock-target:focus-visible { background: rgb(255 240 175 / 20%); outline: none; }
+
+.rock-explore-controls {
+  position: fixed;
+  right: max(3.5vw, 22px);
+  bottom: max(4vh, 22px);
+  z-index: 3;
+}
+
+.rock-explore-progress {
+  width: max-content;
+  margin: 0 0 0 auto;
+  padding: 8px 13px;
+  border-radius: 16px 18px 15px 17px;
+  background: var(--rock-surface);
+  backdrop-filter: blur(8px);
+  font-size: 14px;
+  letter-spacing: .05em;
+}
+
+.rock-shortcuts { display: none; }
+
+.rock-dialogue[hidden],
+.rock-dialogue-actions[hidden],
+.rock-explore-controls[hidden],
+.rock-targets[hidden] { display: none; }
+
+@keyframes rock-dialogue-appear {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (pointer: coarse), (max-width: 690px), (max-aspect-ratio: 4/5) {
+  .rock-explore-controls {
+    right: max(16px, env(safe-area-inset-right, 0px));
+    bottom: max(14px, env(safe-area-inset-bottom, 0px));
+  }
+
+  .rock-shortcuts {
+    display: flex;
+    justify-content: flex-end;
+    gap: 4px;
+    margin-top: 5px;
+  }
+
+  .rock-shortcuts button {
+    min-height: 38px;
+    padding: 6px clamp(8px, 2.4vw, 17px);
+    background: rgb(255 252 231 / 84%);
+    font-size: 14px;
+  }
+
+  .rock-dialogue.rock-story { bottom: calc(max(14px, env(safe-area-inset-bottom, 0px)) + 90px); }
+}
+
+@media (max-width: 690px), (max-aspect-ratio: 4/5) {
+  .rock-dialogue {
+    left: max(16px, env(safe-area-inset-left, 0px));
+    bottom: max(20px, env(safe-area-inset-bottom, 0px));
+    width: min(450px, calc(100% - 32px));
+    padding: 17px 21px;
+  }
+
+  .rock-dialogue h1 { font-size: 21px; }
+  .rock-dialogue p { max-height: 28dvh; overflow: auto; font-size: 16px; line-height: 1.7; }
+  .rock-dialogue-actions { margin-top: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rock-dialogue { animation: none; }
+}

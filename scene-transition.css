@@ -1,0 +1,24 @@
+.forest-exit{position:fixed;inset:0;z-index:10000;overflow:hidden;pointer-events:none;transform:scaleX(-1)}
+.forest-exit-window{position:absolute;left:0;top:0;width:calc(100vw + 140vmax);height:100%;overflow:hidden;transform:translateX(calc(100vw + 90vmax));will-change:transform}
+.forest-exit-content{position:absolute;left:0;top:0;width:100vw;height:100%;transform:translateX(calc(-100vw - 90vmax));will-change:transform}
+.forest-exit-scene,.forest-exit-still{position:absolute;inset:0;width:100%;height:100%;border:0}
+.forest-exit-still{object-fit:cover;pointer-events:none;transform:scaleX(-1)}
+.forest-exit[data-direction="right-to-left"],.forest-exit[data-direction="right-to-left"] .forest-exit-still{transform:none}
+.forest-exit-foliage{position:absolute;left:-42.5vmax;top:-20vh;width:80vmax;height:140vh;will-change:transform;transform:translateX(calc(100vw + 90vmax));pointer-events:none}
+.forest-exit-foliage img{position:absolute;display:block;max-width:none;object-fit:fill}
+.forest-exit-tree.main{inset:0;width:100%;height:100%}
+.forest-exit-tree.back-left{left:-30vmax;top:6vh;width:64vmax;height:125vh;transform:rotate(-5deg)}
+.forest-exit-tree.back-mid{left:16vmax;top:-10vh;width:70vmax;height:155vh;transform:scaleX(-1) rotate(4deg)}
+.forest-exit-tree.back-right{left:48vmax;top:5vh;width:64vmax;height:130vh;transform:rotate(5deg)}
+.forest-exit-tree.front-left{left:-17vmax;top:-14vh;width:86vmax;height:165vh;transform:scaleX(-1) rotate(-3deg)}
+.forest-exit-tree.front-right{left:64vmax;top:-18vh;width:90vmax;height:175vh;transform:rotate(3deg)}
+.forest-exit-tree.trailing{left:88vmax;top:-4vh;width:76vmax;height:150vh;transform:scaleX(-1) rotate(-4deg)}
+.forest-exit-leaves{position:absolute;inset:0;transform:translateX(calc(100vw + 120vmax));will-change:transform;pointer-events:none}
+.forest-exit-leaves img{position:absolute;display:block;max-width:none;object-fit:fill;mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 65%,transparent 100%);-webkit-mask-image:radial-gradient(ellipse 50% 50% at 50% 50%,#000 65%,transparent 100%)}
+.forest-exit-leaves .near-top{left:-45vmax;top:-65vh;width:88vmax;height:145vh;transform:rotate(-18deg)}
+.forest-exit-leaves .near-bottom{left:-7vmax;bottom:-65vh;width:96vmax;height:155vh;transform:rotate(16deg)}
+.forest-exit-leaves .near-side{left:65vmax;top:-15vh;width:88vmax;height:150vh;transform:scaleX(-1) rotate(12deg)}
+.forest-exit-leaves .near-crown{left:22vmax;top:-90vh;width:100vmax;height:155vh;transform:scaleX(-1) rotate(-8deg)}
+.forest-exit-status{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);padding:12px 22px;border-radius:24px;background:#fff5ce;color:#30483b;font:16px system-ui,sans-serif}
+.forest-exit-status[hidden]{display:none}
+.forest-exit-status button{margin-left:12px;text-decoration:underline}

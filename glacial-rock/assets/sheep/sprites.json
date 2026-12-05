@@ -1,0 +1,44 @@
+[
+  {
+    "id": "lamb",
+    "source": "小小羊走路.gif",
+    "width": 36,
+    "pace": 1.12,
+    "frameWidth": 111,
+    "frameHeight": 101,
+    "columns": 5,
+    "frameMs": [
+      80,
+      90,
+      80,
+      80,
+      90,
+      80,
+      80,
+      90,
+      80,
+      80
+    ]
+  },
+  {
+    "id": "ewe",
+    "source": "preview.gif",
+    "width": 52,
+    "pace": 1,
+    "frameWidth": 224,
+    "frameHeight": 217,
+    "columns": 5,
+    "frameMs": [
+      80,
+      90,
+      80,
+      80,
+      90,
+      80,
+      80,
+      90,
+      80,
+      80
+    ]
+  }
+]

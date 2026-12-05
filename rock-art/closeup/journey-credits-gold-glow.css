@@ -1,0 +1,79 @@
+.journey-iris,
+.journey-credits {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.journey-iris {
+  z-index: 4;
+  background: radial-gradient(
+    circle at var(--iris-x) var(--iris-y),
+    transparent max(0px, calc(var(--iris-radius) - 5px)),
+    #000 calc(var(--iris-radius) + 2px)
+  );
+}
+
+.journey-iris[data-phase="black"] { background: #000; }
+
+.journey-credits {
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 4.5rem clamp(1.5rem, 6vw, 5rem);
+  text-align: center;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft Yahei", sans-serif;
+}
+
+.journey-iris[hidden],
+.journey-credits[hidden] { display: none; }
+
+.journey-copy {
+  display: grid;
+  gap: clamp(1.25rem, 3.6vh, 2.65rem);
+  max-width: 42rem;
+}
+
+.journey-copy h1,
+.journey-copy p {
+  margin: 0;
+  font-size: clamp(.975rem, 1.65vw, 1.3rem);
+  font-weight: 400;
+  letter-spacing: .1em;
+  line-height: 1.9;
+  text-shadow:
+    0 0 5px rgb(255 239 184 / 56%),
+    0 0 12px rgb(255 216 116 / 44%),
+    0 0 23px rgb(255 196 69 / 23%);
+  text-wrap: balance;
+  animation: journey-line-appear 1.2s ease-out both;
+}
+
+.journey-copy p:nth-child(2) { animation-delay: .65s; }
+.journey-copy p:nth-child(3) { animation-delay: 1.55s; }
+
+.journey-closing .return-trail {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.journey-credits-open .return-trail {
+  z-index: 6;
+  visibility: visible;
+  animation: journey-line-appear .6s 2.8s ease-out both;
+}
+
+@keyframes journey-line-appear {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-copy h1,
+  .journey-copy p,
+  .journey-credits-open .return-trail {
+    animation: none;
+    opacity: 1;
+  }
+}

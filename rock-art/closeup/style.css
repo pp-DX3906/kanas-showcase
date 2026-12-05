@@ -1,0 +1,117 @@
+:root {
+  color-scheme: dark;
+  background: #17140f;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+}
+
+.scene {
+  --frame-ratio: calc(1677 / 938);
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, calc(100vh * var(--frame-ratio)));
+  width: max(100vw, calc(100dvh * var(--frame-ratio)));
+  aspect-ratio: var(--frame-ratio);
+  transform: translate(-50%, -50%);
+}
+
+.scene.expanded {
+  --frame-ratio: calc(1460 / 1077);
+}
+
+#outpaint {
+  display: none;
+  width: 100%;
+  height: auto;
+}
+
+.scene.expanded #outpaint { display: block; }
+
+.original-frame {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  aspect-ratio: 1677 / 938;
+  transform: translateY(-50%);
+}
+
+.scene.expanded .original-frame {
+  mask-image: linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
+}
+
+.original-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.scene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.scene canvas.ready {
+  opacity: 1;
+}
+
+#reunion {
+  pointer-events: none;
+}
+
+@media (max-aspect-ratio: 4/5) {
+  .scene { transform: translate(-43%, -50%); }
+}
+
+.return-trail {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 16px);
+  right: calc(env(safe-area-inset-right, 0px) + 18px);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-width: 136px;
+  min-height: 42px;
+  padding: 7px 18px;
+  border-radius: 23% 19% 15% 21% / 30% 29% 28% 34%;
+  background: linear-gradient(105deg, rgb(255 255 255 / 82%), rgb(255 255 255 / 53%));
+  color: #183c39;
+  font: 16px/1.4 -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft Yahei", sans-serif;
+  letter-spacing: .09em;
+  text-decoration: none;
+  white-space: nowrap;
+  touch-action: manipulation;
+}
+
+.return-trail:hover { filter: brightness(1.06); }
+.return-trail:focus-visible { outline: 2px solid #d7f0e4; outline-offset: 3px; }
+
+.from-trail { background: #000; }
+.from-trail::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  background: #000;
+  opacity: 1;
+  pointer-events: none;
+}
+.from-trail.reveal-closeup::after { animation: closeup-reveal 680ms ease-out both; }
+.from-trail.reveal-closeup { background: #17140f; transition: background-color 680ms ease-out; }
+
+@keyframes closeup-reveal {
+  from { opacity: 1; visibility: visible; }
+  to { opacity: 0; visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .from-trail.reveal-closeup::after { animation-duration: 140ms; }
+  .from-trail.reveal-closeup { transition-duration: 140ms; }
+}
